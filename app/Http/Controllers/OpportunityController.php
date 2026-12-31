@@ -39,13 +39,12 @@ class OpportunityController extends Controller
         return back()->with('success', 'Opportunity created successfully.');
     }
 
-    public function update(
+        public function update(
         UpdateOpportunityRequest $request,
         Opportunity $opportunity
     ): RedirectResponse {
-    $this->authorize('update', $opportunity);
+        $this->authorize('update', $opportunity);
 
-    $this->opportunityService->update($opportunity, $request->validated());
         $this->opportunityService->update($opportunity, $request->validated());
 
         return back()->with('success', 'Opportunity updated successfully.');
