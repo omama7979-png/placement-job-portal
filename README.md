@@ -52,7 +52,7 @@ A web-based Job \& Application Tracker Portal developed using Laravel, Vue 3, In
 
 &#x20;  ```bash
 
-&#x20;  git clone YOUR\_REPOSITORY\_URL
+&#x20;  git clone https://github.com/omama7979-png/placement-job-portal.git
 
 &#x20;  cd placement-job-portal
 
@@ -161,4 +161,5 @@ The portal will help users manage job opportunities and track their application 
 
 
 Development work is organized using Git branches and pull requests.
+
 
