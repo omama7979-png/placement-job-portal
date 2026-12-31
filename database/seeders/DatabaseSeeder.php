@@ -2,13 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Application;
+use App\Models\ApplicationStatusHistory;
 use App\Models\CandidateProfile;
 use App\Models\Company;
 use App\Models\Opportunity;
 use App\Models\Skill;
-use App\Models\Application;
-use App\Models\ApplicationStatusHistory;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder

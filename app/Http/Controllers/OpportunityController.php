@@ -39,7 +39,7 @@ class OpportunityController extends Controller
         return back()->with('success', 'Opportunity created successfully.');
     }
 
-        public function update(
+    public function update(
         UpdateOpportunityRequest $request,
         Opportunity $opportunity
     ): RedirectResponse {

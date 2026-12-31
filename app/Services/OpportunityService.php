@@ -12,7 +12,7 @@ class OpportunityService
     {
         $company = $user->company;
 
-        if (!$company) {
+        if (! $company) {
             throw new \RuntimeException('Please create your company profile first.');
         }
 
@@ -42,8 +42,8 @@ class OpportunityService
     {
         $company = $user->company;
 
-        if (!$company) {
-            return new Collection();
+        if (! $company) {
+            return new Collection;
         }
 
         return Opportunity::forCompany($company->id)->latest()->get();
