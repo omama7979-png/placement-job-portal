@@ -88,7 +88,14 @@ defineOptions({
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
-
+            <div class="grid gap-2">
+            <Label for="role">Register as</Label>
+            <select id="role" name="role" required class="w-full rounded-md border px-3 py-2 text-sm">
+            <option value="Candidate">Candidate</option>
+            <option value="Employer">Employer</option>
+            </select>
+           <InputError :message="errors.role" />
+          </div>
             <Button
                 type="submit"
                 class="mt-2 w-full"
