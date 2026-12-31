@@ -1,10 +1,6 @@
 \# Database Planning – Job \& Application Tracker Portal
 
-
-
 \## Initial Database Entities
-
-
 
 | Entity | Purpose |
 
@@ -18,11 +14,7 @@
 
 | Applications | Tracks users' applications for different jobs. |
 
-
-
 \## Main Relationships
-
-
 
 \- One company can have many job listings.
 
@@ -32,11 +24,7 @@
 
 \- Each application belongs to one user and one job.
 
-
-
 \## Database
-
-
 
 \- Database Management System: MySQL
 
@@ -44,11 +32,6 @@
 
 \- Database Connection: Laravel `.env` configuration
 
-
-
 \## Implementation Status
 
-
-
 The MySQL database connection has been configured and verified. Laravel's default migrations have been executed successfully. The portal-specific entities and relationships are part of the initial database plan and will be implemented in later development stages.
-
