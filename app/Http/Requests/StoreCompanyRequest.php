@@ -11,6 +11,9 @@ class StoreCompanyRequest extends FormRequest
         return $this->user()?->role === 'Employer';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [

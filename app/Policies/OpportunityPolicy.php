@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Models\Company;
 use App\Models\Opportunity;
 use App\Models\User;
 
@@ -14,9 +15,12 @@ class OpportunityPolicy
 
     public function view(User $user, Opportunity $opportunity): bool
     {
+        /** @var Company|null $company */
+        $company = $opportunity->company;
+
         return $opportunity->status === 'active'
             || ($user->role === 'Employer'
-                && $opportunity->company?->user_id === $user->id)
+                && $company?->user_id === $user->id)
             || $user->role === 'Admin';
     }
 
@@ -27,9 +31,12 @@ class OpportunityPolicy
 
     public function update(User $user, Opportunity $opportunity): bool
     {
+        /** @var Company|null $company */
+        $company = $opportunity->company;
+
         return $user->role === 'Admin'
             || ($user->role === 'Employer'
-                && $opportunity->company?->user_id === $user->id);
+                && $company?->user_id === $user->id);
     }
 
     public function delete(User $user, Opportunity $opportunity): bool

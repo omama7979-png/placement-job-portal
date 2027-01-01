@@ -11,6 +11,9 @@ class StoreCandidateProfileRequest extends FormRequest
         return $this->user()?->role === 'Candidate';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [

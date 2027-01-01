@@ -12,6 +12,9 @@ class UpdateOpportunityRequest extends FormRequest
         return Gate::allows('update', $this->route('opportunity'));
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [

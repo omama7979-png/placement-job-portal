@@ -13,6 +13,9 @@ class StoreOpportunityRequest extends FormRequest
         return Gate::allows('create', Opportunity::class);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [

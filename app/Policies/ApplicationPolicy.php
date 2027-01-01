@@ -3,6 +3,9 @@
 namespace App\Policies;
 
 use App\Models\Application;
+use App\Models\CandidateProfile;
+use App\Models\Company;
+use App\Models\Opportunity;
 use App\Models\User;
 
 class ApplicationPolicy
@@ -14,11 +17,20 @@ class ApplicationPolicy
 
     public function view(User $user, Application $application): bool
     {
+        /** @var CandidateProfile|null $candidateProfile */
+        $candidateProfile = $application->candidateProfile;
+
+        /** @var Opportunity|null $opportunity */
+        $opportunity = $application->opportunity;
+
+        /** @var Company|null $company */
+        $company = $opportunity?->company;
+
         return $user->role === 'Admin'
             || ($user->role === 'Candidate'
-                && $application->candidateProfile?->user_id === $user->id)
+                && $candidateProfile?->user_id === $user->id)
             || ($user->role === 'Employer'
-                && $application->opportunity?->company?->user_id === $user->id);
+                && $company?->user_id === $user->id);
     }
 
     public function create(User $user): bool
@@ -28,16 +40,25 @@ class ApplicationPolicy
 
     public function update(User $user, Application $application): bool
     {
+        /** @var Opportunity|null $opportunity */
+        $opportunity = $application->opportunity;
+
+        /** @var Company|null $company */
+        $company = $opportunity?->company;
+
         return $user->role === 'Admin'
             || ($user->role === 'Employer'
-                && $application->opportunity?->company?->user_id === $user->id);
+                && $company?->user_id === $user->id);
     }
 
     public function delete(User $user, Application $application): bool
     {
+        /** @var CandidateProfile|null $candidateProfile */
+        $candidateProfile = $application->candidateProfile;
+
         return $user->role === 'Admin'
             || ($user->role === 'Candidate'
-                && $application->candidateProfile?->user_id === $user->id);
+                && $candidateProfile?->user_id === $user->id);
     }
 
     public function restore(User $user, Application $application): bool

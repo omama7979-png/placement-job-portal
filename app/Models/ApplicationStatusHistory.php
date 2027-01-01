@@ -12,11 +12,13 @@ class ApplicationStatusHistory extends Model
         'new_status', 'changed_by', 'notes',
     ];
 
+    /** @return BelongsTo<Application, $this> */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function changedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'changed_by');

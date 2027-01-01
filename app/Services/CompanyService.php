@@ -7,16 +7,28 @@ use App\Models\User;
 
 class CompanyService
 {
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public function create(User $user, array $data): Company
     {
-        return $user->company()->create($data);
+        /** @var Company $company */
+        $company = $user->company()->create($data);
+
+        return $company;
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public function update(Company $company, array $data): Company
     {
         $company->update($data);
 
-        return $company->refresh();
+        /** @var Company $updatedCompany */
+        $updatedCompany = $company->refresh();
+
+        return $updatedCompany;
     }
 
     public function delete(Company $company): bool
@@ -26,6 +38,9 @@ class CompanyService
 
     public function getForUser(User $user): ?Company
     {
-        return $user->company;
+        /** @var Company|null $company */
+        $company = $user->company;
+
+        return $company;
     }
 }

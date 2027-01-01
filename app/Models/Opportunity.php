@@ -25,27 +25,32 @@ class Opportunity extends Model
         ];
     }
 
+    /** @return BelongsTo<Company, $this> */
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
     }
 
+    /** @return BelongsToMany<Skill, $this> */
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'opportunity_skill')
             ->withTimestamps();
     }
 
+    /** @return HasMany<Application, $this> */
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
     }
 
+    /** @param Builder<self> $query */
     public function scopeActive(Builder $query): void
     {
         $query->where('status', 'active');
     }
 
+    /** @param Builder<self> $query */
     public function scopeForCompany(Builder $query, int $companyId): void
     {
         $query->where('company_id', $companyId);
