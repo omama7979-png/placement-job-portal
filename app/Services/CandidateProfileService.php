@@ -12,7 +12,13 @@ class CandidateProfileService
      */
     public function create(User $user, array $data): CandidateProfile
     {
-        return $user->candidateProfile()->create($data);
+        $skills = $data['skills'] ?? [];
+        unset($data['skills']);
+
+        $profile = $user->candidateProfile()->create($data);
+        $profile->skills()->sync($skills);
+
+        return $profile;
     }
 
     /**
@@ -20,7 +26,14 @@ class CandidateProfileService
      */
     public function update(CandidateProfile $profile, array $data): CandidateProfile
     {
+        $skills = $data['skills'] ?? null;
+        unset($data['skills']);
+
         $profile->update($data);
+
+        if ($skills !== null) {
+            $profile->skills()->sync($skills);
+        }
 
         return $profile->refresh();
     }

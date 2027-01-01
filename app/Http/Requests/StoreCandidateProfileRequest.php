@@ -24,6 +24,8 @@ class StoreCandidateProfileRequest extends FormRequest
             'resume_path' => ['nullable', 'string', 'max:255'],
             'education' => ['nullable', 'string'],
             'experience' => ['nullable', 'string'],
+            'skills' => ['sometimes', 'array'],
+            'skills.*' => ['integer', 'exists:skills,id'],
         ];
     }
 }
