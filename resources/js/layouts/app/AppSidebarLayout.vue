@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
@@ -21,27 +20,29 @@ withDefaults(defineProps<Props>(), {
 
 const page = usePage();
 
-const flash = computed(() => page.props.flash as {
-    success?: string | null;
-    error?: string | null;
-} | undefined);
+const flash = computed(
+    () =>
+        page.props.flash as
+            | {
+                  success?: string | null;
+                  error?: string | null;
+              }
+            | undefined,
+);
 </script>
 
 <template>
     <AppShell variant="sidebar">
         <AppSidebar />
 
-        <AppContent
-            variant="sidebar"
-            class="min-w-0 overflow-x-clip"
-        >
+        <AppContent variant="sidebar" class="min-w-0 overflow-x-clip">
             <AppSidebarHeader :breadcrumbs="breadcrumbs" />
 
             <!-- Success notification -->
             <div
                 v-if="flash?.success"
                 role="status"
-                class="mx-4 mt-4 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-700 dark:text-green-400 sm:mx-6"
+                class="mx-4 mt-4 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-700 sm:mx-6 dark:text-green-400"
             >
                 {{ flash.success }}
             </div>

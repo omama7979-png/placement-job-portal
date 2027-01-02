@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 
@@ -34,7 +33,9 @@ defineProps<{
 }>();
 
 const formatStatus = (status: string) =>
-    status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+    status
+        .replaceAll('_', ' ')
+        .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 const formatDate = (date: string | null) => {
     if (!date) return 'Date unavailable';
@@ -51,7 +52,6 @@ const formatDate = (date: string | null) => {
     <Head title="Dashboard" />
 
     <main class="min-h-full space-y-6 p-4 sm:p-6 lg:p-8">
-
         <!-- Dashboard Header -->
         <header class="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -59,22 +59,22 @@ const formatDate = (date: string | null) => {
                     Dashboard
                 </h1>
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Welcome back, {{ $page.props.auth.user.name }}!
-                    Here's your account overview.
+                    Welcome back, {{ $page.props.auth.user.name }}! Here's your
+                    account overview.
                 </p>
             </div>
 
-            <span class="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+            <span
+                class="rounded-full bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary"
+            >
                 {{ formatStatus(role) }}
             </span>
         </header>
 
         <!-- Candidate Dashboard -->
         <template v-if="role === 'candidate' && candidate">
-
             <!-- Candidate Statistics -->
             <section class="grid gap-4 sm:grid-cols-2">
-
                 <!-- Profile Completeness -->
                 <div class="rounded-xl border bg-card p-5 shadow-sm">
                     <div class="flex items-center justify-between gap-2">
@@ -173,13 +173,11 @@ const formatDate = (date: string | null) => {
                     </div>
                 </div>
 
-                <div
-                    v-else
-                    class="mt-5 rounded-lg bg-muted/40 p-5 text-center"
-                >
+                <div v-else class="mt-5 rounded-lg bg-muted/40 p-5 text-center">
                     <p class="font-medium">No applications yet</p>
                     <p class="mt-1 text-sm text-muted-foreground">
-                        Explore available opportunities and submit your first application.
+                        Explore available opportunities and submit your first
+                        application.
                     </p>
                     <Link
                         href="/opportunities"
@@ -218,7 +216,8 @@ const formatDate = (date: string | null) => {
                                 {{ application.company }}
                             </p>
                             <p class="mt-1 text-xs text-muted-foreground">
-                                Applied: {{ formatDate(application.applied_at) }}
+                                Applied:
+                                {{ formatDate(application.applied_at) }}
                             </p>
                         </div>
 
@@ -230,13 +229,11 @@ const formatDate = (date: string | null) => {
                     </div>
                 </div>
 
-                <div
-                    v-else
-                    class="mt-5 rounded-lg bg-muted/40 p-5 text-center"
-                >
+                <div v-else class="mt-5 rounded-lg bg-muted/40 p-5 text-center">
                     <p class="font-medium">No recent activity</p>
                     <p class="mt-1 text-sm text-muted-foreground">
-                        Your application activity will appear here when you apply.
+                        Your application activity will appear here when you
+                        apply.
                     </p>
                 </div>
             </section>
@@ -244,10 +241,8 @@ const formatDate = (date: string | null) => {
 
         <!-- Employer Dashboard -->
         <template v-else-if="role === 'employer' && employer">
-
             <!-- Employer Statistics -->
             <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
                 <div class="rounded-xl border bg-card p-5 shadow-sm">
                     <p class="text-sm font-medium text-muted-foreground">
                         Published opportunities
@@ -287,9 +282,7 @@ const formatDate = (date: string | null) => {
 
             <!-- Applicant Funnel -->
             <section class="rounded-xl border bg-card p-5 shadow-sm">
-                <h2 class="text-lg font-semibold">
-                    Applicant overview
-                </h2>
+                <h2 class="text-lg font-semibold">Applicant overview</h2>
                 <p class="mt-1 text-sm text-muted-foreground">
                     Applications grouped by their current status.
                 </p>
@@ -312,10 +305,7 @@ const formatDate = (date: string | null) => {
                     </div>
                 </div>
 
-                <div
-                    v-else
-                    class="mt-5 rounded-lg bg-muted/40 p-5 text-center"
-                >
+                <div v-else class="mt-5 rounded-lg bg-muted/40 p-5 text-center">
                     <p class="font-medium">No applicants yet</p>
                     <p class="mt-1 text-sm text-muted-foreground">
                         Applicant statistics will appear when candidates apply.
@@ -325,12 +315,11 @@ const formatDate = (date: string | null) => {
 
             <!-- Employer Quick Action -->
             <section class="rounded-xl border bg-card p-5 shadow-sm">
-                <h2 class="text-lg font-semibold">
-                    Manage opportunities
-                </h2>
+                <h2 class="text-lg font-semibold">Manage opportunities</h2>
 
                 <p class="mt-1 text-sm text-muted-foreground">
-                    Create and manage your company's opportunities from one place.
+                    Create and manage your company's opportunities from one
+                    place.
                 </p>
 
                 <Link
@@ -343,13 +332,8 @@ const formatDate = (date: string | null) => {
         </template>
 
         <!-- Fallback -->
-        <section
-            v-else
-            class="rounded-xl border bg-card p-6 shadow-sm"
-        >
-            <h2 class="font-semibold">
-                Welcome
-            </h2>
+        <section v-else class="rounded-xl border bg-card p-6 shadow-sm">
+            <h2 class="font-semibold">Welcome</h2>
             <p class="mt-2 text-sm text-muted-foreground">
                 Your dashboard information is not available for this account.
             </p>

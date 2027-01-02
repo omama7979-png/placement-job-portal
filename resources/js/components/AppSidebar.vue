@@ -28,9 +28,7 @@ import type { NavItem } from '@/types';
 const page = usePage();
 
 const role = computed(() => {
-    const user = page.props.auth?.user as
-        | { role?: string }
-        | undefined;
+    const user = page.props.auth?.user as { role?: string } | undefined;
 
     return user?.role?.toLowerCase() ?? '';
 });
