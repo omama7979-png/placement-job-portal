@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CandidateProfileController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\OpportunityController;
@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::inertia('/', 'Welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
-
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/candidate/profile', [CandidateProfileController::class, 'show'])->name('candidate.profile');
     Route::post('/candidate/profile', [CandidateProfileController::class, 'store'])->name('candidate.profile.store');
 

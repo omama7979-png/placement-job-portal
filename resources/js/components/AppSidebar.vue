@@ -1,10 +1,17 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import {
+    Building2,
+    BriefcaseBusiness,
+    LayoutGrid,
+    UserRound,
+} from '@lucide/vue';
+
 import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
+
 import {
     Sidebar,
     SidebarContent,
@@ -14,29 +21,61 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const page = usePage();
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
+const role = computed(() => {
+    const user = page.props.auth?.user as
+        | { role?: string }
+        | undefined;
+
+    return user?.role?.toLowerCase() ?? '';
+});
+
+const mainNavItems = computed<NavItem[]>(() => {
+    const items: NavItem[] = [
+        {
+            title: 'Dashboard',
+            href: dashboard(),
+            icon: LayoutGrid,
+        },
+    ];
+
+    if (role.value === 'candidate') {
+        items.push(
+            {
+                title: 'Opportunities',
+                href: '/opportunities',
+                icon: BriefcaseBusiness,
+            },
+            {
+                title: 'My Profile',
+                href: '/candidate/profile',
+                icon: UserRound,
+            },
+        );
+    }
+
+    if (role.value === 'employer') {
+        items.push(
+            {
+                title: 'My Opportunities',
+                href: '/employer/opportunities',
+                icon: BriefcaseBusiness,
+            },
+            {
+                title: 'Company Profile',
+                href: '/employer/company',
+                icon: Building2,
+            },
+        );
+    }
+
+    return items;
+});
 </script>
 
 <template>
@@ -58,9 +97,9 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
             <NavUser />
         </SidebarFooter>
     </Sidebar>
+
     <slot />
 </template>
